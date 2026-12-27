@@ -28,7 +28,8 @@ export default function Navbar() {
         "/register",
         "/verify-email",
         "/forgot-password",
-        "/reset-password"
+        "/reset-password",
+        "/account"
     ];
 
     if (

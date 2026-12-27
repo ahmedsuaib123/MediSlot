@@ -1,79 +1,65 @@
 import Link from "next/link";
+
+import DoctorAvatar from "@/custom_components/DoctorAvatar";
+
 import type { Doctor } from "@/types/doctor";
 
 type DoctorCardProps = {
-    doctor: Doctor;
+  doctor: Doctor;
 };
 
-export default function DoctorCard(
-    { doctor }: DoctorCardProps
-) {
+export default function DoctorCard({
+  doctor,
+}: DoctorCardProps) {
+  return (
+    <article className="rounded-[14px] border border-line bg-surface p-5">
 
-    const initials = doctor.fullname
-        .split(" ")
-        .map((word) => word.charAt(0))
-        .join("")
-        .slice(0, 3);
+      {/* Doctor Information */}
 
-    return (
-        <article className="rounded-[14px] border border-line bg-surface p-5">
+      <div className="flex items-center gap-4">
+        <DoctorAvatar
+          doctor={doctor}
+          size={64}
+        />
 
-            {/* Doctor Information */}
-            <div className="flex items-center gap-4">
+        <div>
+          <h3 className="text-lg font-bold text-heading">
+            {doctor.fullname}
+          </h3>
 
-                <div
-                    className="w-16 h-16 shrink-0 rounded-full
-                               bg-hero flex items-center justify-center
-                               text-brand font-bold"
-                >
-                    {initials}
-                </div>
+          <p className="mt-1 text-sm text-muted">
+            {doctor.specialization}
+          </p>
 
-                <div>
+          <p className="mt-2 text-xs text-muted">
+            {doctor.experienceYear} years experience
+          </p>
+        </div>
+      </div>
 
-                    <h3 className="text-heading font-bold text-lg">
-                        {doctor.fullname}
-                    </h3>
+      {/* Consultation Information */}
 
-                    <p className="text-muted text-sm mt-1">
-                        {doctor.specialization}
-                    </p>
+      <div
+        className="mt-5 flex flex-wrap items-center
+          justify-between gap-3 border-t border-line pt-4"
+      >
+        <div>
+          <p className="text-xs text-muted">
+            Consultation fee
+          </p>
 
-                    <p className="text-muted text-xs mt-2">
-                        {doctor.experienceYear} years experience
-                    </p>
+          <p className="mt-1 text-lg font-bold text-heading">
+            ৳{doctor.consultationFee.toLocaleString("en-US")}
+          </p>
+        </div>
 
-                </div>
-
-            </div>
-
-            {/* Consultation Information */}
-            <div className="mt-5 pt-4 border-t border-line
-                            flex flex-wrap gap-3 items-center
-                            justify-between"
-            >
-
-                <div>
-
-                    <p className="text-xs text-muted">
-                        Consultation fee
-                    </p>
-
-                    <p className="text-heading font-bold text-lg mt-1">
-                        ৳{doctor.consultationFee.toLocaleString("en-US")}
-                    </p>
-
-                </div>
-
-                <Link
-                    href={`/doctors/${doctor.doctorid}`}
-                    className="btn-primary"
-                >
-                    View Profile
-                </Link>
-
-            </div>
-
-        </article>
-    );
+        <Link
+          href={`/doctors/${doctor.doctorid}`}
+          className="btn-primary"
+        >
+          View Profile
+        </Link>
+      </div>
+    </article>
+  );
 }
