@@ -1,15 +1,76 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Light Theme */
 :root {
+  color-scheme: light;
   --page-background: #f9e4ed;
   --hero-background: #e9f4fb;
   --card-background: #fff2f6;
   --primary: #8c284f;
+  --brand-text: #8c284f;
   --heading: #641d38;
   --text-color: #481f34;
   --muted: #526d87;
   --accent: #18a899;
   --border-color: #e2e9f2;
+  --footer-background: #641d38;
+
+  /* Chart Colors */
+  --chart-booked: #8c284f;
+  --chart-completed: #18a899;
+  --chart-cancelled: #df697f;
+  --chart-no-show: #e2a444;
+}
+
+/* Dark Theme */
+.dark {
+  color-scheme: dark;
+  --page-background: #181219;
+  --hero-background: #222631;
+  --card-background: #291e28;
+  --primary: #98335e;
+  --brand-text: #f0a0bd;
+  --heading: #f8d5e3;
+  --text-color: #f1e4ec;
+  --muted: #bfb4c5;
+  --accent: #5eead4;
+  --border-color: #493540;
+  --footer-background: #21151f;
+
+  /* Error Colors */
+  --color-red-50: #351b24;
+  --color-red-200: #713341;
+  --color-red-300: #924353;
+  --color-red-500: #fb7185;
+  --color-red-600: #fda4af;
+  --color-red-700: #fecdd3;
+
+  /* Success Colors */
+  --color-green-50: #153328;
+  --color-green-100: #194535;
+  --color-green-200: #286349;
+  --color-green-600: #86efac;
+  --color-green-700: #86efac;
+  --color-green-800: #bbf7d0;
+
+  --color-emerald-50: #11352d;
+  --color-emerald-200: #28634f;
+  --color-emerald-700: #6ee7b7;
+  --color-emerald-800: #a7f3d0;
+
+  /* Warning Colors */
+  --color-amber-50: #382b17;
+  --color-amber-800: #fde68a;
+
+  --color-teal-700: #5eead4;
+
+  /* Dark Chart Colors */
+  --chart-booked: #ed8bb2;
+  --chart-completed: #5eead4;
+  --chart-cancelled: #fb7185;
+  --chart-no-show: #fbbf24;
 }
 
 @theme inline {
@@ -46,7 +107,7 @@ input {
 }
 
 :focus-visible {
-  outline: 2px solid var(--primary);
+  outline: 2px solid var(--brand-text);
   outline-offset: 3px;
 }
 
@@ -55,6 +116,33 @@ button:disabled {
   opacity: 0.5;
 }
 
+/* Brand Text */
+.dark .text-brand,
+.dark .hover\:text-brand:hover {
+  color: var(--brand-text);
+}
+
+/* Existing Notification Backgrounds */
+.dark .bg-white {
+  background-color: var(--card-background);
+}
+
+.dark .bg-white\/70 {
+  background-color: var(--page-background);
+}
+
+/* Footer */
+footer.bg-heading {
+  background-color: var(--footer-background);
+}
+
+/* Form Options */
+.dark select option {
+  background-color: var(--card-background);
+  color: var(--text-color);
+}
+
+/* Reusable Components */
 @layer components {
   .btn-primary {
     @apply inline-flex min-h-11 items-center justify-center
@@ -66,6 +154,22 @@ button:disabled {
   .btn-secondary {
     @apply inline-flex min-h-11 items-center justify-center
            rounded-[10px] border border-line bg-surface
-           px-6 py-3 text-sm font-semibold text-brand;
+           px-6 py-3 text-sm font-semibold;
+
+    color: var(--brand-text);
   }
+}
+
+/* Hide caret on non-editable areas */
+body {
+    caret-color: transparent;
+}
+
+/* Preserve typing caret in form fields */
+input,
+textarea,
+[contenteditable="true"],
+[contenteditable="plaintext-only"],
+[contenteditable=""] {
+    caret-color: auto;
 }

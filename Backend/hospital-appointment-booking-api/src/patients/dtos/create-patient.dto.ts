@@ -1,5 +1,13 @@
-import { Type } from 'class-transformer';
-import {IsEnum,IsInt,IsNotEmpty,IsString,MaxLength,Min} from 'class-validator';
+import { Type, Transform } from 'class-transformer';
+import {
+  IsEnum,
+  IsInt,
+  IsNotEmpty,
+  IsString,
+  MaxLength,
+  Min,
+  Max,
+} from 'class-validator';
 import { ApiProperty } from '@nestjs/swagger';
 import { BloodGroup } from '../../users/entities/users.entity.js';
 
@@ -8,10 +16,12 @@ export class CreatePatientDto {
     description: 'ID of the existing user account',
     example: 1,
     minimum: 1,
+    maximum: 2147483647,
   })
   @Type(() => Number)
   @IsInt()
   @Min(1)
+  @Max(2147483647)
   userId: number;
 
   @ApiProperty({
@@ -27,6 +37,9 @@ export class CreatePatientDto {
     example: 'Dhanmondi, Dhaka, Bangladesh',
     maxLength: 1000,
   })
+  @Transform(({ value }) =>
+    typeof value === 'string' ? value.trim() : value,
+  )
   @IsString()
   @IsNotEmpty()
   @MaxLength(1000)
@@ -37,6 +50,9 @@ export class CreatePatientDto {
     example: '01712345678',
     maxLength: 20,
   })
+  @Transform(({ value }) =>
+    typeof value === 'string' ? value.trim() : value,
+  )
   @IsString()
   @IsNotEmpty()
   @MaxLength(20)

@@ -5,6 +5,8 @@ export type LoginFormData = {
     password: string;
 };
 
+export type RegistrationRole = "PATIENT" | "DOCTOR";
+
 export type RegisterFormData = {
     fullName: string;
     email: string;
@@ -21,6 +23,24 @@ export type RegisterPayload = Omit<RegisterFormData, "age"> & {
     age: number;
 };
 
+export type DoctorRegisterFormData = Omit<
+    RegisterFormData,
+    "address" | "emergencyContact"
+> & {
+    specialization: string;
+    consultationFee: string;
+    experienceYear: string;
+};
+
+export type DoctorRegisterPayload = Omit<
+    DoctorRegisterFormData,
+    "age" | "consultationFee" | "experienceYear"
+> & {
+    age: number;
+    consultationFee: number;
+    experienceYear: number;
+};
+
 export type Account = {
     userid: number;
     fullname: string;
@@ -28,6 +48,7 @@ export type Account = {
     role: Role;
     isActive: boolean;
     isEmailVerified: boolean;
+    profilePicture?: string | null;
 };
 
 export type AuthMeResponse = {

@@ -2,6 +2,7 @@ import {
   Column,
   CreateDateColumn,
   Entity,
+  Index,
   PrimaryGeneratedColumn,
   UpdateDateColumn,
 } from 'typeorm';
@@ -30,6 +31,10 @@ export enum Gender {
 }
 
 @Entity('users')
+@Index('UQ_users_single_admin', ['role'], {
+  unique: true,
+  where: `"role" = 'ADMIN'`,
+})
 export class Users {
   @PrimaryGeneratedColumn()
   userid: number;
