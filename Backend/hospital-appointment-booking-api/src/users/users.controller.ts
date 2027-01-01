@@ -32,6 +32,7 @@ import {
 } from '@nestjs/swagger';
 
 import { FileInterceptor } from '@nestjs/platform-express';
+
 import type { Request, Express } from 'express';
 
 import { UsersService } from './users.service.js';
@@ -55,13 +56,15 @@ export class UsersController {
     private readonly usersService: UsersService,
   ) {}
 
-  // ==========================================
-  // UPLOAD PROFILE PICTURE
-  // ==========================================
+  // Upload or replace profile picture
 
   @Post('me/profile-picture')
   @HttpCode(200)
-  @Roles(UserRole.ADMIN, UserRole.DOCTOR, UserRole.PATIENT)
+  @Roles(
+    UserRole.ADMIN,
+    UserRole.DOCTOR,
+    UserRole.PATIENT,
+  )
   @UseInterceptors(FileInterceptor('file'))
   @ApiConsumes('multipart/form-data')
   @ApiOperation({
@@ -104,18 +107,24 @@ export class UsersController {
     );
   }
 
-  // ==========================================
-  // GET PROFILE PICTURE
-  // ==========================================
+  // View own profile picture
 
   @Get('me/profile-picture')
-  @Roles(UserRole.ADMIN, UserRole.DOCTOR, UserRole.PATIENT)
+  @Roles(
+    UserRole.ADMIN,
+    UserRole.DOCTOR,
+    UserRole.PATIENT,
+  )
   @Header('X-Content-Type-Options', 'nosniff')
   @Header('Cache-Control', 'private, no-store')
   @ApiOperation({
     summary: 'View my profile picture',
   })
-  @ApiProduces('image/jpeg', 'image/png', 'image/webp')
+  @ApiProduces(
+    'image/jpeg',
+    'image/png',
+    'image/webp',
+  )
   @ApiResponse({
     status: 200,
     description: 'Profile picture retrieved successfully.',
@@ -144,12 +153,14 @@ export class UsersController {
     });
   }
 
-  // ==========================================
-  // DELETE PROFILE PICTURE
-  // ==========================================
+  // Delete profile picture
 
   @Delete('me/profile-picture')
-  @Roles(UserRole.ADMIN, UserRole.DOCTOR, UserRole.PATIENT)
+  @Roles(
+    UserRole.ADMIN,
+    UserRole.DOCTOR,
+    UserRole.PATIENT,
+  )
   @ApiOperation({
     summary: 'Delete my profile picture',
   })
@@ -168,9 +179,7 @@ export class UsersController {
     );
   }
 
-  // ==========================================
-  // CREATE USER
-  // ==========================================
+  // Create user
 
   @Post()
   @Roles(UserRole.ADMIN)
@@ -206,34 +215,32 @@ export class UsersController {
     );
   }
 
-  // ==========================================
-  // GET ALL USERS WITH SEARCH & FILTER
-  // ==========================================
+  // Get all users
 
   @Get()
   @Roles(UserRole.ADMIN)
   @ApiOperation({
-    summary: 'Search and list users',
+    summary: 'Get all users with pagination and optional role filter',
   })
   @ApiQuery({
     name: 'page',
     required: false,
     type: Number,
+    example: 1,
+    description: 'Page number',
   })
   @ApiQuery({
     name: 'limit',
     required: false,
     type: Number,
+    example: 10,
+    description: 'Number of users per page',
   })
   @ApiQuery({
     name: 'role',
     required: false,
     enum: UserRole,
-  })
-  @ApiQuery({
-    name: 'search',
-    required: false,
-    type: String,
+    description: 'Filter users by role',
   })
   @ApiResponse({
     status: 200,
@@ -243,7 +250,7 @@ export class UsersController {
     description: 'Missing or invalid JWT token.',
   })
   @ApiForbiddenResponse({
-    description: 'Administrator access required.',
+    description: 'Only administrators can access this endpoint.',
   })
   getAllUsers(
     @Query('page', new DefaultValuePipe(1), ParseIntPipe)
@@ -254,21 +261,15 @@ export class UsersController {
 
     @Query('role')
     role?: UserRole,
-
-    @Query('search')
-    search?: string,
   ) {
     return this.usersService.getAllUsers(
       page,
       limit,
       role,
-      search,
     );
   }
 
-  // ==========================================
-  // GET USER BY ID
-  // ==========================================
+  // Get user by ID
 
   @Get(':id')
   @Roles(UserRole.ADMIN)
@@ -295,14 +296,13 @@ export class UsersController {
     description: 'Only administrators can access this endpoint.',
   })
   getUserById(
-    @Param('id', ParseIntPipe) id: number,
+    @Param('id', ParseIntPipe)
+    id: number,
   ) {
     return this.usersService.getUserById(id);
   }
 
-  // ==========================================
-  // DEACTIVATE USER
-  // ==========================================
+  // Deactivate user
 
   @Patch(':id/deactivate')
   @Roles(UserRole.ADMIN, UserRole.PATIENT)
@@ -329,7 +329,9 @@ export class UsersController {
     description: 'Access denied.',
   })
   deactivateUser(
-    @Param('id', ParseIntPipe) id: number,
+    @Param('id', ParseIntPipe)
+    id: number,
+
     @Req() req: AuthenticatedRequest,
   ) {
     return this.usersService.deactivateUser(
@@ -339,9 +341,7 @@ export class UsersController {
     );
   }
 
-  // ==========================================
-  // ACTIVATE USER
-  // ==========================================
+  // Activate user
 
   @Patch(':id/activate')
   @Roles(UserRole.ADMIN)
@@ -368,7 +368,9 @@ export class UsersController {
     description: 'Only administrators can activate users.',
   })
   activateUser(
-    @Param('id', ParseIntPipe) id: number,
+    @Param('id', ParseIntPipe)
+    id: number,
+
     @Req() req: AuthenticatedRequest,
   ) {
     return this.usersService.activateUser(
@@ -378,9 +380,7 @@ export class UsersController {
     );
   }
 
-  // ==========================================
-  // UPDATE USER
-  // ==========================================
+  // Update user
 
   @Patch(':id')
   @ApiOperation({
@@ -413,9 +413,14 @@ export class UsersController {
     description: 'Access denied.',
   })
   updateUser(
-    @Param('id', ParseIntPipe) id: number,
-    @Body() updateUserDto: UpdateUserDto,
-    @Req() req: AuthenticatedRequest,
+    @Param('id', ParseIntPipe)
+    id: number,
+
+    @Body()
+    updateUserDto: UpdateUserDto,
+
+    @Req()
+    req: AuthenticatedRequest,
   ) {
     return this.usersService.updateUser(
       id,
@@ -425,9 +430,7 @@ export class UsersController {
     );
   }
 
-  // ==========================================
-  // PERMANENTLY DELETE USER
-  // ==========================================
+  // Permanently delete user
 
   @Delete(':id')
   @Roles(UserRole.ADMIN)
@@ -454,8 +457,11 @@ export class UsersController {
     description: 'Only administrators can delete users.',
   })
   permanentlyDeleteUser(
-    @Param('id', ParseIntPipe) id: number,
-    @Req() req: AuthenticatedRequest,
+    @Param('id', ParseIntPipe)
+    id: number,
+
+    @Req()
+    req: AuthenticatedRequest,
   ) {
     return this.usersService.permanentlyDeleteUser(
       id,

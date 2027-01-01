@@ -13,7 +13,6 @@ const backend = axios.create({
 
 const allowedActions = [
     "register",
-    "register-doctor",
     "verify-email",
     "resend-otp",
     "forgot-password",
@@ -284,12 +283,8 @@ export async function POST(
 
 
         // Registration, OTP and Password Reset
-        const endpoint = action === "register-doctor"
-            ? "/auth/register/doctor"
-            : `/auth/${action}`;
-
         const backendResponse = await backend.post(
-            endpoint,
+            `/auth/${action}`,
             body
         );
 

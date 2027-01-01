@@ -1,63 +1,33 @@
 import { Suspense } from "react";
+import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
-import { getSession } from "@/services/session";
+
+import AccountPanel from "@/custom_components/AccountPanel";
 
 async function AccountContent() {
-    let session;
+  const cookieStore = await cookies();
 
-    try {
-        session = await getSession();
-    } catch {
-        return (
-            <main className="mx-auto max-w-3xl p-6">
-                <section
-                    role="alert"
-                    className="rounded-2xl border border-line bg-surface p-8"
-                >
-                    <p className="text-red-700">
-                        Unable to load account information.
-                    </p>
-                    <form action="/account" method="get">
-                        <button type="submit" className="btn-primary mt-4">
-                            Try again
-                        </button>
-                    </form>
-                </section>
-            </main>
-        );
-    }
+  const session = cookieStore.get("medislot_session");
 
-    // Authentication Validation
-    if (!session) {
-        redirect("/login");
-    }
+  // Redirect unauthenticated user
 
-    // Role-Based Dashboard Redirect
-    switch (session.account.role) {
-        case "PATIENT":
-            redirect("/patient/dashboard");
+  if (!session) {
+    redirect("/login");
+  }
 
-        case "DOCTOR":
-            redirect("/doctor/dashboard");
-
-        case "ADMIN":
-            redirect("/admin/dashboard");
-
-        default:
-            redirect("/");
-    }
+  return <AccountPanel />;
 }
 
 export default function AccountPage() {
-    return (
-        <Suspense
-            fallback={
-                <p className="p-10 text-center text-muted">
-                    Loading account...
-                </p>
-            }
-        >
-            <AccountContent />
-        </Suspense>
-    );
+  return (
+    <Suspense
+      fallback={
+        <p className="p-10 text-center text-muted">
+          Loading account...
+        </p>
+      }
+    >
+      <AccountContent />
+    </Suspense>
+  );
 }

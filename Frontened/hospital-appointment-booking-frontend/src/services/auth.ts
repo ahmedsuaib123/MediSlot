@@ -4,7 +4,6 @@ import type {
     AuthMeResponse,
     MessageResponse,
     RegisterPayload,
-    DoctorRegisterPayload,
     VerifyEmailData,
     ResetPasswordData
 } from "@/types/auth";
@@ -14,12 +13,14 @@ const api = axios.create({
     timeout: 45000
 });
 
+
 // Login
 export async function login(
     email: string,
     password: string,
     rememberMe: boolean
 ) {
+
     const response = await api.post<{ account: Account }>(
         "/login",
         {
@@ -32,8 +33,10 @@ export async function login(
     return response.data;
 }
 
+
 // Register Patient
 export async function register(data: RegisterPayload) {
+
     const response = await api.post<MessageResponse>(
         "/register",
         data
@@ -42,18 +45,10 @@ export async function register(data: RegisterPayload) {
     return response.data;
 }
 
-// Register Doctor
-export async function registerDoctor(data: DoctorRegisterPayload) {
-    const response = await api.post<MessageResponse>(
-        "/register-doctor",
-        data
-    );
-
-    return response.data;
-}
 
 // Verify Email
 export async function verifyEmail(data: VerifyEmailData) {
+
     const response = await api.post<MessageResponse>(
         "/verify-email",
         data
@@ -62,8 +57,10 @@ export async function verifyEmail(data: VerifyEmailData) {
     return response.data;
 }
 
+
 // Resend Verification OTP
 export async function resendOtp(email: string) {
+
     const response = await api.post<MessageResponse>(
         "/resend-otp",
         { email }
@@ -72,8 +69,10 @@ export async function resendOtp(email: string) {
     return response.data;
 }
 
+
 // Forgot Password
 export async function forgotPassword(email: string) {
+
     const response = await api.post<MessageResponse>(
         "/forgot-password",
         { email }
@@ -82,8 +81,10 @@ export async function forgotPassword(email: string) {
     return response.data;
 }
 
+
 // Reset Password
 export async function resetPassword(data: ResetPasswordData) {
+
     const response = await api.post<MessageResponse>(
         "/reset-password",
         data
@@ -92,8 +93,10 @@ export async function resetPassword(data: ResetPasswordData) {
     return response.data;
 }
 
+
 // Current User
 export async function getMe() {
+
     const response = await api.get<AuthMeResponse>(
         "/me"
     );
@@ -101,8 +104,10 @@ export async function getMe() {
     return response.data;
 }
 
+
 // Logout
 export async function logout() {
+
     const response = await api.post<MessageResponse>(
         "/logout",
         {}
@@ -111,9 +116,12 @@ export async function logout() {
     return response.data;
 }
 
+
 // API Error Message
 export function getApiError(error: unknown): string {
+
     if (axios.isAxiosError(error)) {
+
         const message = error.response?.data?.message;
 
         if (Array.isArray(message)) {
@@ -132,8 +140,10 @@ export function getApiError(error: unknown): string {
     return "Something went wrong. Please try again.";
 }
 
+
 // Email Validation
 export function isValidEmail(email: string): boolean {
+
     const value = email.trim();
 
     return (

@@ -7,7 +7,11 @@ export default function LoginPage() {
       <div className="grid min-h-screen lg:grid-cols-[41.4%_58.6%]">
 
         {/* Left Section */}
-        <section className="hidden flex-col justify-between bg-brand px-12 py-14 text-white lg:flex xl:px-16">
+
+        <section
+          className="hidden flex-col justify-between
+            bg-brand px-12 py-14 text-white lg:flex xl:px-16"
+        >
           <Link
             href="/"
             className="flex w-fit items-center gap-3 text-2xl font-bold"
@@ -23,9 +27,14 @@ export default function LoginPage() {
               your time.
             </h1>
 
-            <div className="mt-12 flex items-center gap-4 rounded-xl border border-white/20 bg-white/10 p-5">
+            <div
+              className="mt-12 flex items-center gap-4
+                rounded-xl border border-white/20
+                bg-white/10 p-5"
+            >
               <span
-                className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-white/15 text-2xl"
+                className="flex h-12 w-12 shrink-0 items-center
+                  justify-center rounded-full bg-white/15 text-2xl"
                 aria-hidden="true"
               >
                 ♥
@@ -49,11 +58,13 @@ export default function LoginPage() {
         </section>
 
         {/* Right Section */}
+
         <section className="flex min-h-screen flex-col px-6 py-8 sm:px-12">
           <div className="flex justify-center">
             <Link
               href="/"
-              className="flex items-center gap-2 text-xl font-bold text-heading"
+              className="flex items-center gap-2
+                text-xl font-bold text-heading"
             >
               <span className="text-2xl text-accent">✚</span>
               MediSlot
@@ -62,9 +73,10 @@ export default function LoginPage() {
 
           <div className="flex flex-1 items-center justify-center py-12">
             <div className="w-full max-w-xl">
-              <div className="mb-8 text-center">
+
+              <div className="mb-8">
                 <h1 className="text-3xl font-bold text-heading">
-                  Welcome
+                  Welcome back
                 </h1>
 
                 <p className="mt-2 text-sm text-muted">
